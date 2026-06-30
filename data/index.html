@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#11151c">
+  <title>Baby monitor</title>
+  <link rel="stylesheet" href="/css/main.css">
+</head>
+<body>
+  <!-- ===================== Sign in ===================== -->
+  <section id="signinView" class="signin hidden">
+    <h1 data-i18n="please_sign_in">Please sign in</h1>
+    <form id="signinForm">
+      <input id="password" type="password" autocomplete="current-password"
+             data-i18n-ph="password" placeholder="Password">
+      <div id="signinErr" class="err"></div>
+      <button class="btn block" type="submit" data-i18n="sign_in">Sign in</button>
+    </form>
+  </section>
+
+  <!-- ===================== Application ===================== -->
+  <div id="appView" class="hidden">
+    <header>
+      <span class="title" data-i18n="nav_title">Baby monitor</span>
+      <span id="netPill" class="pill access_point">AP</span>
+      <button class="icon" id="menuBtn" aria-label="menu">&#9776;</button>
+    </header>
+
+    <main>
+      <!-- Mode selector -->
+      <div class="modes" id="modeButtons">
+        <button class="mode-btn" data-mode="standby"><span class="ico">&#9790;</span><span data-i18n="standby">Standby</span></button>
+        <button class="mode-btn" data-mode="notify"><span class="ico">&#128276;</span><span data-i18n="notify">Notify</span></button>
+        <button class="mode-btn" data-mode="listen"><span class="ico">&#127908;</span><span data-i18n="listen">Listen</span></button>
+        <button class="mode-btn" data-mode="observe"><span class="ico">&#128247;</span><span data-i18n="observe">Observe</span></button>
+      </div>
+
+      <!-- Standby panel -->
+      <div class="panel mode-panel" id="panel-standby">
+        <h2 data-i18n="standby">Standby</h2>
+        <p class="muted" data-i18n="device_in_standby">The device is in standby mode</p>
+        <div class="row"><label data-i18n="connection">Connection</label>
+          <button class="btn secondary" id="pingBtn" data-i18n="test_connection">Test</button></div>
+        <div class="row"><label>Latency</label><span id="pingResult" class="muted">—</span></div>
+      </div>
+
+      <!-- Notify panel -->
+      <div class="panel mode-panel hidden" id="panel-notify">
+        <h2 data-i18n="audio_interpretation">Interpretation</h2>
+        <div class="bars">
+          <div class="bar-row"><span class="name" data-i18n="event_sound">Ambient</span>
+            <div class="bar ambient"><span id="bar-ambient"></span></div><span class="val" id="val-ambient">0%</span></div>
+          <div class="bar-row"><span class="name" data-i18n="filter_crying">Crying</span>
+            <div class="bar crying"><span id="bar-crying"></span></div><span class="val" id="val-crying">0%</span></div>
+          <div class="bar-row"><span class="name" data-i18n="filter_babbling">Babbling</span>
+            <div class="bar babbling"><span id="bar-babbling"></span></div><span class="val" id="val-babbling">0%</span></div>
+        </div>
+        <div class="row"><label data-i18n="foreground_contrast">Foreground contrast</label><span id="contrastVal" class="muted">—</span></div>
+        <div class="row"><label data-i18n="background_level">Background level</label><span id="bgVal" class="muted">—</span></div>
+        <div class="row"><label data-i18n="play_audio">Play audio</label>
+          <label class="switch"><input type="checkbox" id="notifyAutoplay"><span class="slider"></span></label></div>
+        <p class="muted" id="listeningMsg" data-i18n="listening_for_activity">Listening for activity</p>
+      </div>
+
+      <!-- Listen panel -->
+      <div class="panel mode-panel hidden" id="panel-listen">
+        <h2 data-i18n="listen">Listen</h2>
+        <canvas id="viz" width="600" height="140"></canvas>
+        <div class="row"><label data-i18n="visualization">Visualization</label>
+          <select id="vizMode">
+            <option value="wave" data-i18n="wave">Wave</option>
+            <option value="freq" data-i18n="frequencies">Frequencies</option>
+            <option value="none" data-i18n="none">None</option>
+          </select></div>
+        <div class="row"><label data-i18n="play_audio">Play audio</label>
+          <label class="switch"><input type="checkbox" id="listenPlay" checked><span class="slider"></span></label></div>
+      </div>
+
+      <!-- Observe panel -->
+      <div class="panel mode-panel hidden" id="panel-observe">
+        <h2 data-i18n="observe">Observe</h2>
+        <div id="videoWrap"></div>
+      </div>
+
+      <!-- Settings / network / system / timeline get rendered here -->
+      <div id="pageHost"></div>
+    </main>
+  </div>
+
+  <div id="drawer"></div>
+  <div id="toast" class="toast"></div>
+
+  <audio id="notifSound" src="/media/notification.mp3" preload="auto"></audio>
+
+  <script src="/js/app.js"></script>
+  <script src="/js/pages.js"></script>
+</body>
+</html>
